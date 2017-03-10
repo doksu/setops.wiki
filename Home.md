@@ -19,6 +19,8 @@ N.B. This app replaces the proof-of-concept SetOps app (https://splunkbase.splun
 - Installation
 - Configuration
 
+### USAGE
+
 ---
 
 ### OVERVIEW
@@ -69,3 +71,44 @@ Simply install this app on your search head/s and restart Splunk.
 ### Configuration
 
 No configuration is required.
+
+### Usage
+
+#### setop command
+
+This app uses python's set operators (https://docs.python.org/2/library/sets.html#set-objects). Provided below are a range of example searches:
+
+##### cardinality
+
+     | stats count | eval a=split("aaa aaa bbb ccc", " ") | fields - count | setop op=cardinality a 
+
+##### operations
+
+unions:
+     | stats count | eval a=split("aaa bbb ccc", " ") | eval b=split("bbb aaa ddd", " ") | fields - count | setop op=union a b 
+
+intersection:
+    | stats count | eval a=split("aaa bbb ccc", " ") | eval b=split("bbb aaa ddd", " ") | fields - count | setop op=intersection a b 
+
+difference:
+    | stats count | eval a=split("aaa bbb ccc", " ") | eval b=split("bbb aaa ddd", " ") | fields - count | setop op=difference a b 
+
+symmetric difference:
+    | stats count | eval a=split("aaa bbb ccc", " ") | eval b=split("bbb aaa ddd", " ") | fields - count | setop op=symmetric_difference a b 
+
+##### relations:
+
+equal:
+| stats count | eval a=split("aaa bbb ccc", " ") | eval b=split("bbb aaa ccc", " ") | fields - count | setop op=relation a b
+
+partially disjoint:
+    | stats count | eval a=split("aaa bbb ccc", " ") | eval b=split("bbb aaa ddd", " ") | fields - count | setop op=relation a b
+
+superset:
+    | stats count | eval a=split("aaa bbb ccc ddd", " ") | eval b=split("bbb aaa ccc", " ") | fields - count | setop op=relation a b
+
+subset:
+    | stats count | eval a=split("aaa bbb", " ") | eval b=split("bbb aaa ccc", " ") | fields - count | setop op=relation a b
+
+fully disjoint:
+    | stats count | eval a=split("aaa bbb", " ") | eval b=split("ccc ddd", " ") | fields - count | setop op=relation a b

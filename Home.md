@@ -77,9 +77,9 @@ No configuration is required.
 
 ### Usage
 
-#### setop command
+This app uses python's set operators (https://docs.python.org/2/library/sets.html#set-objects). Provided below are a range of examples searches demonstrating their operation. Please copy and paste them to see the output of the commands.
 
-This app uses python's set operators (https://docs.python.org/2/library/sets.html#set-objects). Provided below are a range of example searches:
+#### setop command
 
 ##### cardinality
 

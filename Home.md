@@ -21,6 +21,9 @@ N.B. This app replaces the proof-of-concept SetOps app (https://splunkbase.splun
 
 ### USAGE
 
+- setop command
+- distinctfields command
+
 ---
 
 ### OVERVIEW

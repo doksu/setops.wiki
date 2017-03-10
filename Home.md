@@ -85,30 +85,48 @@ This app uses python's set operators (https://docs.python.org/2/library/sets.htm
 ##### operations
 
 unions:
+
      | stats count | eval a=split("aaa bbb ccc", " ") | eval b=split("bbb aaa ddd", " ") | fields - count | setop op=union a b 
 
 intersection:
+
     | stats count | eval a=split("aaa bbb ccc", " ") | eval b=split("bbb aaa ddd", " ") | fields - count | setop op=intersection a b 
 
 difference:
+
     | stats count | eval a=split("aaa bbb ccc", " ") | eval b=split("bbb aaa ddd", " ") | fields - count | setop op=difference a b 
 
 symmetric difference:
+
     | stats count | eval a=split("aaa bbb ccc", " ") | eval b=split("bbb aaa ddd", " ") | fields - count | setop op=symmetric_difference a b 
 
 ##### relations:
 
 equal:
+
 | stats count | eval a=split("aaa bbb ccc", " ") | eval b=split("bbb aaa ccc", " ") | fields - count | setop op=relation a b
 
 partially disjoint:
+
     | stats count | eval a=split("aaa bbb ccc", " ") | eval b=split("bbb aaa ddd", " ") | fields - count | setop op=relation a b
 
 superset:
+
     | stats count | eval a=split("aaa bbb ccc ddd", " ") | eval b=split("bbb aaa ccc", " ") | fields - count | setop op=relation a b
 
 subset:
+
     | stats count | eval a=split("aaa bbb", " ") | eval b=split("bbb aaa ccc", " ") | fields - count | setop op=relation a b
 
 fully disjoint:
+
     | stats count | eval a=split("aaa bbb", " ") | eval b=split("ccc ddd", " ") | fields - count | setop op=relation a b
+
+#### distinctfields command
+
+This app provides a distinctfields_example lookup:
+
+    | inputlookup distinctfields_example |  distinctfields field1 field2 field3
+
+
+    | inputlookup distinctfields_example |  distinctfields by=field1 field2 field3

@@ -107,7 +107,7 @@ symmetric difference:
 
 equal:
 
-| stats count | eval a=split("aaa bbb ccc", " ") | eval b=split("bbb aaa ccc", " ") | fields - count | setop op=relation a b
+    | stats count | eval a=split("aaa bbb ccc", " ") | eval b=split("bbb aaa ccc", " ") | fields - count | setop op=relation a b
 
 partially disjoint:
 
@@ -129,7 +129,10 @@ fully disjoint:
 
 This app provides a distinctfields_example lookup:
 
+Without a 'by' field:
+
     | inputlookup distinctfields_example |  distinctfields field1 field2 field3
 
+With a 'by' field:
 
     | inputlookup distinctfields_example |  distinctfields by=field1 field2 field3

@@ -127,7 +127,7 @@ fully disjoint:
 
 #### distinctfields command
 
-This app provides a distinctfields_example lookup:
+It's strongly recommended to put a 'table' or 'fields' command before 'distinctfields' to remove extraneous fields (incl. _raw if not required) to improve performance. This app provides a distinctfields_example lookup which can be used for testing.
 
 Without a 'by' field:
 

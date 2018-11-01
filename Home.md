@@ -2,9 +2,7 @@
 
 Set Operations Technology Add-On for Splunk
 
-Discrete mathematics for Splunk is here. Winner of the 2016 Developer Revolution Award, this app provides the ability to evaluate relations, apply set operations (union, intersection, difference, etc.) and a new version of the 'distinctfields' command (https://www.youtube.com/watch?v=Z6w-VG2CpP0) that has significantly better performance and now support for a 'by' field.
-
-N.B. This app replaces the proof-of-concept SetOps app (https://splunkbase.splunk.com/app/3315)
+Discrete mathematics for Splunk is here. Winner of the 2016 Developer Revolution Award, this app provides the ability to evaluate relations, apply set operations (union, intersection, difference, etc.), plus the 'distinctfields' and 'distinctstream' commands (https://www.youtube.com/watch?v=Z6w-VG2CpP0).
 
 ---
 
@@ -32,7 +30,7 @@ N.B. This app replaces the proof-of-concept SetOps app (https://splunkbase.splun
 
 ##### About this release
 
-Version 1.0.0 of TA-setops is compatible with:
+Version 1.1.0 of TA-setops is compatible with:
 
 | Splunk Enterprise versions | 6.3+ |
 | --- | --- |
@@ -41,7 +39,7 @@ Version 1.0.0 of TA-setops is compatible with:
 
 ##### Fixed issues
 
-Version 1.0.0 of TA-setops fixes the following issues:
+Version 1.1.0 of TA-setops fixes the following issues:
 
 - None
 
@@ -131,8 +129,28 @@ It's strongly recommended to put a 'table' or 'fields' command before 'distinctf
 
 Without a 'by' field:
 
-    | inputlookup distinctfields_example |  distinctfields field1 field2 field3
+    | inputlookup distinctfields_example | distinctfields field1 field2 field3
 
 With a 'by' field:
 
-    | inputlookup distinctfields_example |  distinctfields by=field1 field2 field3
+    | inputlookup distinctfields_example | distinctfields by=field1 field2 field3
+
+#### distinctstream command
+
+The distinctstream command provides the same functionality as the distinctfields command, however it is the streaming alternative. Being a streaming command, distinctstream's performance is much greater than that of a non-streaming command (such as distinctfields). The distinctstream command is the perfect companion to tstats for analysis at scale given performance and naturally reverse order of the events. Compare the behaviour of the distinctfields examples above with those here to see how they differ.
+
+Without a 'by' field:
+
+    | inputlookup distinctfields_example | distinctstream field1 field2 field3
+
+With a 'by' field:
+
+    | inputlookup distinctfields_example | distinctstream by=field1 field2 field3
+
+Reverse the event order without a 'by' field:
+
+    | inputlookup distinctfields_example | reverse | distinctstream field1 field2 field3
+
+Reverse the event order with a 'by' field":
+
+    | inputlookup distinctfields_example | reverse | distinctstream by=field1 field2 field3

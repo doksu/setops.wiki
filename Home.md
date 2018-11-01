@@ -21,6 +21,7 @@ Discrete mathematics for Splunk is here. Winner of the 2016 Developer Revolution
 
 - setop command
 - distinctfields command
+- distinctstream command
 
 ---
 

@@ -22,6 +22,7 @@ Discrete mathematics for Splunk is here. Winner of the 2016 Developer Revolution
 - setop command
 - distinctfields command
 - distinctstream command
+- mvbm command
 
 ---
 
@@ -31,7 +32,7 @@ Discrete mathematics for Splunk is here. Winner of the 2016 Developer Revolution
 
 ##### About this release
 
-Version 1.1.0 of TA-setops is compatible with:
+Version 1.2.0 of TA-setops is compatible with:
 
 | Splunk Enterprise versions | 6.3+ |
 | --- | --- |
@@ -40,7 +41,7 @@ Version 1.1.0 of TA-setops is compatible with:
 
 ##### Fixed issues
 
-Version 1.1.0 of TA-setops fixes the following issues:
+Version 1.2.0 of TA-setops fixes the following issues:
 
 - None
 
@@ -159,3 +160,12 @@ Reverse the event order without a 'by' field:
 Reverse the event order with a 'by' field":
 
     | inputlookup distinctfields_example | reverse | distinctstream by=field1 field2 field3
+
+
+#### mvbm command
+
+The multi-value binary matrix (mvbm) command isn't really a set operation, but a streaming command for one-hot encoding multi-value fields to produce a binary matrix for use as features with Machine Learning algorithms. This is needed because if you've ever fed a multi-value field to an MLTK algorithm, you'll know that it merges all the values into a single space-delimited one-hot encoded field (which is erroneous). You need to pass the command one 'field' argument and it will add to your events a field for each value seen in that field with the value of 1. To populate the remaining empty fields, I suggest you pipe that to a `fillnull` command. Note: the fields that mvbm produce are called: `<fieldname>_mvbm_<fieldvalue>` - depending on your needs, you may like to rename that en masse with a rename command such as: `... | rename <fieldname>_mvbm_* AS *`
+
+Here's a trivial usage example:
+
+    | stats count | eval example="aaa bbb ccc" | makemv tokenizer="([A-Za-z]+)" example | mvbm field=example | fillnull | table example_mvbm_*
